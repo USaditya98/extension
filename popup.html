@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture Pro | Developer Cockpit</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>Capture Pro <span class="pro-badge">PRO</span></span>
+            </div>
+            <button id="theme-toggle-btn" class="hidden">&#9680;</button>
+            <button id="report-btn" class="btn-icon" title="View Detailed Dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"/><path d="M18 17l-6-6-4 4-5-5"/>
+                </svg>
+            </button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-link active" data-tab="recorder-section">Recorder</button>
+            <button class="tab-link" data-tab="tracker-section">Insights</button>
+        </nav>
+
+        <main id="recorder-section">
+            <div class="timer-container">
+                <div id="timer-display" class="timer-display">00:00:00</div>
+                <div id="status-indicator" class="status-indicator">
+                    <span class="dot"></span>
+                    <span id="status-badge">Ready to record</span>
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <div class="card">
+                    <span class="card-label">Inputs</span>
+                    <div class="toggle-item">
+                        <span>Microphone</span>
+                        <label class="switch">
+                            <input type="checkbox" id="mic-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <span>System Audio</span>
+                        <label class="switch">
+                            <input type="checkbox" id="system-audio-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="card-label">Tools</span>
+                    <div class="toggle-item">
+                        <span>Webcam</span>
+                        <label class="switch">
+                            <input type="checkbox" id="webcam-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <span>Drawing</span>
+                        <label class="switch">
+                            <input type="checkbox" id="drawing-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="start-btn" class="btn btn-primary">Start Session</button>
+                <button id="stop-btn" class="btn btn-danger hidden">Stop & Save</button>
+                <button id="share-btn" class="btn" style="margin-top: 12px; background: var(--success); color: white; display: none;">Create Share Link</button>
+            </div>
+        </main>
+
+        <main id="tracker-section" class="hidden">
+            <!-- Focus Score Card -->
+            <div class="control-grid" style="margin-bottom: 16px;">
+                <div class="card" style="text-align: center;">
+                    <span class="card-label">Focus Score</span>
+                    <div id="focus-score" style="font-size: 32px; font-weight: 800; color: var(--primary);">0%</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span class="card-label">Est. Memory Savings</span>
+                    <div id="memory-savings" style="font-size: 32px; font-weight: 800; color: var(--success);">0 MB</div>
+                </div>
+            </div>
+
+            <!-- Tab Management (Cockpit) -->
+            <div class="card" style="margin-bottom: 16px;">
+                <span class="card-label">Developer Cockpit</span>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <button id="close-dupes-btn" class="btn" style="padding: 10px; font-size: 11px; background: rgba(239, 68, 68, 0.1); color: var(--danger);">Close Duplicates</button>
+                    <button id="sleep-tabs-btn" class="btn" style="padding: 10px; font-size: 11px; background: rgba(99, 102, 241, 0.1); color: var(--primary);">Sleep Inactive</button>
+                </div>
+                <div class="toggle-item" style="margin-top: 12px; border-top: 1px solid var(--glass-border); padding-top: 12px;">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--primary);">Zen Flow Shield</span>
+                    <label class="switch">
+                        <input type="checkbox" id="zen-mode-toggle-popup">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                    <button id="group-project-btn" class="btn" style="padding: 10px; font-size: 11px; background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Group Project</button>
+                    <button id="group-domain-btn" class="btn" style="padding: 10px; font-size: 11px; background: var(--glass-bg);">Group Domain</button>
+                    <button id="mute-audible-btn" class="btn" style="padding: 10px; font-size: 11px; background: var(--glass-bg);">Mute Noisy</button>
+                </div>
+            </div>
+
+            <!-- Usage List -->
+            <div class="card">
+                <span class="card-label">Active Usage Breakdown</span>
+                <div id="usage-list" style="max-height: 150px; overflow-y: auto;">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p id="error-message" class="error-text hidden" style="color: var(--danger); font-size: 12px; text-align: center; margin-top: 10px;"></p>
+            <div class="hint">Private & Secure &bull; High Performance</div>
+        </footer>
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdown-overlay" class="hidden"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

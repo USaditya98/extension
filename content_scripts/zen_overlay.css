@@ -1,0 +1,116 @@
+:root {
+    --zen-primary: #6366f1;
+    --zen-bg: rgba(2, 6, 23, 0.95);
+}
+
+#capture-pro-zen-shield {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: var(--zen-bg);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f1f5f9;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#capture-pro-zen-shield.visible {
+    opacity: 1;
+}
+
+.zen-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.zen-icon {
+    font-size: 64px;
+    margin-bottom: 24px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.zen-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    background: linear-gradient(to right, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.zen-subtitle {
+    font-size: 16px;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.zen-timer {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--zen-primary);
+    margin-bottom: 24px;
+    padding: 8px 16px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.zen-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.zen-btn {
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    width: 100%;
+}
+
+.zen-btn-primary {
+    background: var(--zen-primary);
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+.zen-btn-primary:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.zen-btn-ghost {
+    background: transparent;
+    color: #64748b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.zen-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #f1f5f9;
+}

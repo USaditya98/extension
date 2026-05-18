@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Screen Capture Pro",
+  "version": "2.0",
+  "description": "Professional meeting: video call, voice call, screen share, chat, tab-time tracker.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "idle",
+    "tabGroups",
+    "alarms",
+    "scripting",
+    "offscreen",
+    "notifications",
+    "downloads",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [{
+    "resources": ["meeting.html"],
+    "matches": ["<all_urls>"]
+  }],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_scripts/zen_overlay.js"],
+      "css": ["content_scripts/zen_overlay.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

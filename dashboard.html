@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture Pro | Productivity Cockpit</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Persistent Sidebar-like Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div>
+                    <h1 class="brand-title">Capture Pro <span class="pro-badge">v2.0</span></h1>
+                    <p class="brand-subtitle">Developer Performance Analytics</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="recordings-stat">
+                    <span id="recordings-count">0</span>
+                    <small>Sessions</small>
+                </div>
+                <div class="zen-toggle-container">
+                    <span class="zen-toggle-label">Zen Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="zen-mode-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="export-btn" class="btn btn-secondary">Export CSV</button>
+                <button id="reset-btn" class="btn btn-danger">Reset Today</button>
+            </div>
+        </header>
+
+        <!-- Top KPIs -->
+        <section class="kpi-grid">
+            <div class="card kpi-card focused">
+                <div class="kpi-icon">⏱</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Focused Time</span>
+                    <h2 id="total-focused-time" class="kpi-value">0h 0m</h2>
+                    <p class="kpi-trend success">↑ Live Tracking</p>
+                </div>
+            </div>
+            <div class="card kpi-card score">
+                <div class="kpi-icon">🎯</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Efficiency Score</span>
+                    <h2 id="avg-focus-score" class="kpi-value">0%</h2>
+                    <p class="kpi-trend">Core Metric</p>
+                </div>
+            </div>
+            <div class="card kpi-card memory">
+                <div class="kpi-icon">🚀</div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Deep Work</span>
+                    <h2 id="deep-work-time" class="kpi-value">0h 0m</h2>
+                    <p class="kpi-trend success">Continuous Sessions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Twin Summaries Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <!-- Dev Diary -->
+            <section class="card summary-diary-card" style="border: 1px solid var(--primary-glow); background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), transparent);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <span class="kpi-label" style="color: var(--primary); font-size: 10px;">🧾 Developer Diary</span>
+                    <button id="copy-summary-btn" class="refresh-pill" style="font-size: 9px; padding: 4px 10px;">Copy</button>
+                </div>
+                <h2 id="session-summary-text" style="font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text-main);">
+                    Analyzing activity...
+                </h2>
+            </section>
+
+            <!-- Manager Report -->
+            <section class="card summary-diary-card" style="border: 1px solid rgba(16, 185, 129, 0.2); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <span class="kpi-label" style="color: var(--success); font-size: 10px;">📖 Manager Summary (Non-Technical)</span>
+                    <button id="copy-manager-btn" class="refresh-pill" style="font-size: 9px; padding: 4px 10px; background: rgba(16, 185, 129, 0.1); color: var(--success);">Copy</button>
+                </div>
+                <h2 id="manager-summary-text" style="font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text-main);">
+                    Generating manager report...
+                </h2>
+            </section>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Primary Column: Deep Analytics -->
+            <div class="bento-main">
+                <section class="card bento-item hero-chart">
+                    <div class="card-header">
+                        <h3 class="card-title">Performance Velocity</h3>
+                        <div class="range-selector">
+                            <button class="active" data-range="today">Daily View</button>
+                            <button data-range="week">Weekly View</button>
+                        </div>
+                    </div>
+                    <div id="activity-chart" class="chart-area"></div>
+                </section>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <section class="card bento-item">
+                        <h3 class="card-title" style="margin-bottom: 16px;">Coding vs Browsing Ratio</h3>
+                        <div style="height: 24px; background: rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden; display: flex;">
+                            <div id="coding-ratio-bar" style="width: 0%; height: 100%; background: var(--primary); transition: width 1s;"></div>
+                            <div id="browsing-ratio-bar" style="flex: 1; height: 100%; background: rgba(255,255,255,0.1);"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; font-weight: 600;">
+                            <span style="color: var(--primary);">Coding: <span id="coding-ratio-val">0%</span></span>
+                            <span style="color: var(--text-muted);">Browsing: <span id="browsing-ratio-val">0%</span></span>
+                        </div>
+                    </section>
+                    
+                    <section class="card bento-item">
+                        <h3 class="card-title" style="margin-bottom: 16px;">Distraction Heatmap</h3>
+                        <div id="distraction-heatmap" style="display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; height: 30px;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 8px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">
+                            <span>12 AM</span>
+                            <span>12 PM</span>
+                            <span>11 PM</span>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="card bento-item">
+                    <div class="card-header">
+                        <h3 class="card-title">Project Velocity</h3>
+                        <span class="kpi-label" style="font-size: 9px; color: var(--primary);">Quantum Mapping Enabled</span>
+                    </div>
+                    <div id="project-distribution" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div class="empty-state" style="grid-column: 1/-1; padding: 20px;">Defining projects...</div>
+                    </div>
+                </section>
+
+                <section class="card bento-item">
+                    <h3 class="card-title" style="margin-bottom: 20px;">Domain Deep Dive</h3>
+                    <div class="table-wrapper">
+                        <table id="usage-table">
+                            <thead>
+                                <tr>
+                                    <th>Work Domain</th>
+                                    <th>Context</th>
+                                    <th>Time Invested</th>
+                                    <th>Focus Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usage-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar Column: Live Context -->
+            <aside class="bento-sidebar">
+                <section class="card bento-item memory-map-container">
+                    <h3 class="card-title">Memory Pressure</h3>
+                    <div id="memory-pressure-map" class="pressure-strip"></div>
+                    <div class="pressure-labels">
+                        <span>Optimized</span>
+                        <span>Heavy Load</span>
+                    </div>
+                </section>
+
+                <section class="card bento-item inventory-container">
+                    <div class="card-header">
+                        <h3 class="card-title">Live Workspace</h3>
+                        <div style="display: flex; gap: 6px;">
+                            <button id="close-dupes-btn-dash" class="refresh-pill" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.1);">Clean Dupes</button>
+                            <button id="sleep-all-btn-dash" class="refresh-pill" style="background: rgba(99, 102, 241, 0.1); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.1);">Sleep All</button>
+                            <button id="refresh-inventory-btn" class="refresh-pill">Sync</button>
+                        </div>
+                    </div>
+                    <div class="inventory-scroll-area" id="tab-inventory">
+                        <div class="empty-state">Loading tabs...</div>
+                    </div>
+                </section>
+
+                <section class="card bento-item">
+                    <h3 class="card-title" style="margin-bottom: 12px;">Most Used Dev Tools</h3>
+                    <div id="top-dev-tools" style="display: flex; flex-direction: column; gap: 8px;">
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
